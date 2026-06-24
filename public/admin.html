@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - World Cup Simulator</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-brand">World Cup Simulator</a>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/standings.html">Standings</a>
+        <a href="/schedule.html">Schedule</a>
+        <a href="/bracket.html">Bracket</a>
+        <a href="/admin.html" class="active">Admin</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1>Admin Panel</h1>
+
+    <div id="login-section" class="card">
+      <h3>Admin Login</h3>
+      <p>Enter the admin password to access control features.</p>
+      <div class="form-group">
+        <input type="password" id="password-input" placeholder="Enter admin password">
+        <button class="btn" onclick="login()">Login</button>
+      </div>
+      <p id="login-message" class="message"></p>
+    </div>
+
+    <div id="admin-controls" style="display:none">
+      <div class="card">
+        <h3>Add Team</h3>
+        <div class="form-group">
+          <input type="text" id="team-name" placeholder="Team name">
+          <input type="text" id="team-code" placeholder="Code (e.g. BRA)">
+          <input type="text" id="team-group" placeholder="Group (e.g. A)">
+          <button class="btn" onclick="addTeam()">Add Team</button>
+        </div>
+        <p id="team-message" class="message"></p>
+      </div>
+
+      <div class="card">
+        <h3>Setup Group Stage</h3>
+        <p>Generate round-robin matches automatically from existing teams.</p>
+        <button class="btn" onclick="setupTournament()">Generate Group Matches</button>
+        <p id="setup-message" class="message"></p>
+      </div>
+
+      <div class="card">
+        <h3>Input Match Result</h3>
+        <div class="form-group">
+          <select id="match-select">
+            <option value="">-- Select a scheduled match --</option>
+          </select>
+          <input type="number" id="score-a" placeholder="Team A score" min="0">
+          <input type="number" id="score-b" placeholder="Team B score" min="0">
+          <button class="btn" onclick="inputResult()">Submit Result</button>
+        </div>
+        <p id="result-message" class="message"></p>
+      </div>
+
+      <div class="card">
+        <h3>Advance to Knockout</h3>
+        <p>Take top 2 from each group and generate knockout bracket.</p>
+        <button class="btn" onclick="advanceKnockout()">Generate Knockout Bracket</button>
+        <p id="advance-message" class="message"></p>
+      </div>
+
+      <div class="card card-danger">
+        <h3>Reset Tournament</h3>
+        <p>Clear all match results. Teams will be preserved.</p>
+        <button class="btn btn-danger" onclick="resetTournament()">Reset All Results</button>
+        <p id="reset-message" class="message"></p>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

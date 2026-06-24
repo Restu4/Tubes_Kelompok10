@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Team {
+  id       Int     @id @default(autoincrement())
+  name     String
+  code     String  @unique
+  group    String
+  homeMatches Match[] @relation("HomeTeam")
+  awayMatches Match[] @relation("AwayTeam")
+}
+
+model Match {
+  id        Int      @id @default(autoincrement())
+  teamAId   Int
+  teamBId   Int
+  scoreA    Int?
+  scoreB    Int?
+  phase     String   @default("group")
+  status    String   @default("scheduled")
+  round     String?
+  group     String?
+  teamA     Team     @relation("HomeTeam", fields: [teamAId], references: [id])
+  teamB     Team     @relation("AwayTeam", fields: [teamBId], references: [id])
+}

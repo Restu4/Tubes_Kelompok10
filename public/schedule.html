@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schedule - World Cup Simulator</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-brand">World Cup Simulator</a>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/standings.html">Standings</a>
+        <a href="/schedule.html" class="active">Schedule</a>
+        <a href="/bracket.html">Bracket</a>
+        <a href="/admin.html">Admin</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>Match Schedule & Results</h1>
+      <button class="btn btn-sm" onclick="loadSchedule()">Refresh</button>
+    </div>
+    <div class="filter-bar">
+      <label>Phase:
+        <select id="filter-phase" onchange="loadSchedule()">
+          <option value="">All</option>
+          <option value="group">Group</option>
+          <option value="knockout">Knockout</option>
+        </select>
+      </label>
+      <label>Status:
+        <select id="filter-status" onchange="loadSchedule()">
+          <option value="">All</option>
+          <option value="scheduled">Scheduled</option>
+          <option value="finished">Finished</option>
+        </select>
+      </label>
+    </div>
+    <div id="schedule-container">
+      <p>Loading...</p>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/schedule.js"></script>
+</body>
+</html>
